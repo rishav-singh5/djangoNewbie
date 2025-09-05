@@ -1,0 +1,482 @@
+{% extends "base.html" %}
+{% block title %} Home {% endblock title %}
+{% block body %}
+
+<style>
+  :root{
+    --bg1:#ffe3ec;        /* soft pink */
+    --bg2:#ffd6e7;        /* lighter pink */
+    --accent:#ff4d88;     /* primary brand */
+    --accent-dark:#e53e74;
+    --text:#442c2e;       /* chocolate text */
+    --muted:#6b5b5d;
+    --card:#fff;
+    --star:#ffc107;
+  }
+
+  body{
+    background: radial-gradient(1200px 600px at 20% -10%, var(--bg2), transparent 60%),
+                radial-gradient(1100px 600px at 120% 10%, var(--bg1), transparent 60%),
+                linear-gradient(180deg, #fff 0%, var(--bg1) 100%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+
+  /* ===== HERO ===== */
+  .hero-wrap{ position:relative; }
+  .hero-carousel .carousel-item img{
+    height: 500px; object-fit: cover; filter: contrast(1.05) saturate(1.05);
+  }
+  .hero-overlay{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    text-align:center; pointer-events:none;
+    background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.35));
+  }
+  .hero-box{
+    pointer-events:auto; color:#fff; padding:1rem 1.25rem; border-radius:18px;
+    backdrop-filter: blur(3px);
+  }
+  .hero-title{ font-weight:800; font-size: clamp(1.8rem, 3.5vw, 3rem); text-shadow: 0 6px 22px rgba(0,0,0,.45); }
+  .hero-sub{ opacity:.95; font-size: clamp(.95rem, 1.8vw, 1.15rem); }
+  .btn-shop{
+    background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:.7rem 1.25rem; font-weight:700; letter-spacing:.2px;
+    box-shadow: 0 6px 16px rgba(229,62,116,.35); transition:.25s ease;
+  }
+  .btn-shop:hover{ background:var(--accent-dark); transform: translateY(-1px); }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section-title{
+    font-weight:800; text-align:center; margin: 2.4rem 0 1.2rem;
+  }
+  .section-sub{ text-align:center; color:var(--muted); margin-top:-.5rem; margin-bottom:1.75rem; }
+
+  /* ===== PRODUCT GRID ===== */
+  .product-card{
+    border:0; background:var(--card); border-radius:18px; overflow:hidden;
+    box-shadow: 0 6px 26px rgba(0,0,0,.06); transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .product-card:hover{ transform: translateY(-6px); box-shadow: 0 12px 34px rgba(0,0,0,.12); }
+  .product-card img{ height:225px; object-fit:cover; }
+  .price-tag{ font-weight:800; color:var(--accent); }
+  .rating{ color:var(--star); font-size:.95rem; letter-spacing:1px; }
+  .chip{
+    display:inline-block; padding:.25rem .6rem; border-radius:999px;
+    font-size:.75rem; background:#ffe8f1; color:#b83263; font-weight:600;
+  }
+  /* Ribbon for best sellers */
+  .ribbon{
+    position:absolute; top:12px; left:-6px; background:var(--accent); color:#fff;
+    padding:.35rem .75rem; font-weight:700; font-size:.75rem; border-top-right-radius:12px; border-bottom-right-radius:12px;
+    box-shadow: 0 6px 16px rgba(229,62,116,.35);
+  }
+
+  /* ===== WHY US ===== */
+  .why-card{
+    background:#fff; border:0; border-radius:18px; padding:1.25rem; height:100%;
+    box-shadow: 0 10px 26px rgba(0,0,0,.06);
+  }
+  .why-emoji{ font-size:1.6rem; display:inline-flex; width:40px; height:40px; align-items:center; justify-content:center; border-radius:12px; background:#fff0f6; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testi{
+    background:#fff; border-radius:18px; padding:1.25rem; height:100%;
+    box-shadow: 0 8px 26px rgba(0,0,0,.06);
+  }
+  .testi .name{ font-weight:700; }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter{
+    background: linear-gradient(135deg, #ffe1ec, #ffd4ea);
+    border-radius:22px; padding:2rem; box-shadow: 0 10px 26px rgba(0,0,0,.08);
+  }
+  .newsletter .form-control{
+    border-radius:999px; padding:.8rem 1rem; border:1px solid #ffd0e0;
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer{
+    background:#2a2224; color:#f7e9ef; padding: 2.25rem 0;
+  }
+  .site-footer a{ color:#ffd1e1; text-decoration:none; }
+  .site-footer a:hover{ color:#fff; text-decoration:underline; }
+  .social svg{ width:22px; height:22px; }
+
+  /* Back to top */
+  #backToTop{
+    position:fixed; right:16px; bottom:20px; display:none; z-index:1030;
+    background:var(--accent); border:none; color:#fff; border-radius:999px; padding:.65rem .9rem;
+    box-shadow: 0 8px 20px rgba(229,62,116,.35);
+  }
+  #backToTop:hover{ background:var(--accent-dark); }
+</style>
+
+<!-- ===== HERO / CAROUSEL ===== -->
+<div class="container-fluid px-0 hero-wrap">
+  <div id="carouselExample" class="carousel slide hero-carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="/static/image/ice1.jpg" class="d-block w-100" alt="Ice cream banner 1">
+      </div>
+      <div class="carousel-item">
+        <img src="/static/image/ice2.jpg" class="d-block w-100" alt="Ice cream banner 2">
+      </div>
+      <div class="carousel-item">
+        <img src="/static/image/ice3.jpg" class="d-block w-100" alt="Ice cream banner 3">
+      </div>
+    </div>
+
+    <div class="hero-overlay">
+      <div class="hero-box">
+        <div class="hero-title">Scoop Happiness with Rishav Ice Creams 🍦</div>
+        <div class="hero-sub">Fresh, creamy & irresistibly good. Delivered fast in your city!</div>
+        <a href="#flavors" class="btn btn-shop mt-3">Shop Best Sellers</a>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== BEST SELLERS / FLAVORS ===== -->
+<div class="container my-5" id="flavors">
+  <h2 class="section-title">Our Best-Selling Flavors</h2>
+  <p class="section-sub">Hand-churned in small batches with premium ingredients.</p>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+    <!-- VANILLA -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <img src="static/image/vanilla.jpg" class="card-img-top" alt="Vanilla ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Classic</span></div>
+          <h5 class="card-title mb-2">Vanilla</h5>
+          <p class="card-text flex-grow-1">Timeless, silky-smooth vanilla made with real beans. Perfect on its own or with desserts.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">5 USD</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHOCOLATE -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <span class="ribbon">Best Seller</span>
+        <img src="static/image/chocolate.jpg" class="card-img-top" alt="Chocolate ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Premium Cocoa</span></div>
+          <h5 class="card-title mb-2">Chocolate</h5>
+          <p class="card-text flex-grow-1">Deep, indulgent chocolate crafted with high-quality cocoa for a melt-in-mouth finish.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">8 USD</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRAWBERRY -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <img src="static/image/strawberry.jpg" class="card-img-top" alt="Strawberry ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Fruity</span></div>
+          <h5 class="card-title mb-2">Strawberry</h5>
+          <p class="card-text flex-grow-1">Bright, sweet-tangy scoops bursting with real strawberry goodness.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">3 USD</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTTERSCOTCH -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <img src="static/image/butterscotch.jpg" class="card-img-top" alt="Butterscotch ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Caramel Notes</span></div>
+          <h5 class="card-title mb-2">Butterscotch</h5>
+          <p class="card-text flex-grow-1">Brown sugar & butter swirl for that cozy, caramel-like flavor fans love.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">7 USD</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLUEBERRY -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <img src="static/image/blueberry.jpg" class="card-img-top" alt="Blueberry ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Real Fruit</span></div>
+          <h5 class="card-title mb-2">Blueberry</h5>
+          <p class="card-text flex-grow-1">Sweet with a gentle tart finish; loaded with blueberry brightness.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">5 USD</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PISTACHIO -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <span class="ribbon">Chef’s Pick</span>
+        <img src="static/image/pista.jpg" class="card-img-top" alt="Pistachio ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Nutty</span></div>
+          <h5 class="card-title mb-2">Pistachio</h5>
+          <p class="card-text flex-grow-1">Roasted pistachio paste gives this a rich, luxurious flavor and vivid color.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">10 USD</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANGO -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <span class="ribbon">Seasonal Hit</span>
+        <img src="static/image/mango.jpg" class="card-img-top" alt="Mango ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Tropical</span></div>
+          <h5 class="card-title mb-2">Mango</h5>
+          <p class="card-text flex-grow-1">Alphonso-inspired mango cream—sunny, juicy, and super refreshing.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">2 USD</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIME -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <img src="static/image/lime.jpg" class="card-img-top" alt="Lime ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Zesty</span></div>
+          <h5 class="card-title mb-2">Lime</h5>
+          <p class="card-text flex-grow-1">Citrusy and bright with a creamy body—your summer heat antidote.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">5 USD</span>
+            <span class="rating">★★★☆☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORANGE -->
+    <div class="col">
+      <div class="card product-card h-100 position-relative">
+        <img src="static/image/orange.jpg" class="card-img-top" alt="Orange ice cream">
+        <div class="card-body d-flex flex-column">
+          <div class="mb-1"><span class="chip">Citrus</span></div>
+          <h5 class="card-title mb-2">Orange</h5>
+          <p class="card-text flex-grow-1">Sweet-tangy orange cream that tastes like sunshine in a scoop.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price-tag">3 USD</span>
+            <span class="rating">★★★★☆</span>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-shop btn-sm">Add to Cart</button>
+            <a class="btn btn-outline-secondary btn-sm" href="#">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<div class="container my-5">
+  <h2 class="section-title">Why Choose Rishav Ice Creams?</h2>
+  <p class="section-sub">We obsess over quality so you can simply enjoy.</p>
+
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="why-card">
+        <div class="why-emoji">🌱</div>
+        <h6 class="mt-3 mb-1">Natural Ingredients</h6>
+        <p class="mb-0">No artificial colors. Real milk, fruits & nuts in every batch.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="why-card">
+        <div class="why-emoji">🧊</div>
+        <h6 class="mt-3 mb-1">Small-Batch Freshness</h6>
+        <p class="mb-0">Churned fresh daily to lock in flavor and texture.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="why-card">
+        <div class="why-emoji">⚡</div>
+        <h6 class="mt-3 mb-1">Fast Delivery</h6>
+        <p class="mb-0">Packed cold and delivered quickly in insulated bags.</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="why-card">
+        <div class="why-emoji">💖</div>
+        <h6 class="mt-3 mb-1">Loved by Customers</h6>
+        <p class="mb-0">4.7★ average rating across thousands of scoops.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<div class="container my-5">
+  <h2 class="section-title">What Our Customers Say</h2>
+  <p class="section-sub">Real reviews from people who love a good scoop.</p>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="testi">
+        <div class="rating mb-1">★★★★★</div>
+        “Chocolate is insanely rich. Texture is perfect. Delivery was quick!”
+        <div class="mt-2 name">— Aditi S.</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="testi">
+        <div class="rating mb-1">★★★★☆</div>
+        “Mango tastes like real fruit, not syrup. Kids loved it.”
+        <div class="mt-2 name">— Rahul K.</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="testi">
+        <div class="rating mb-1">★★★★★</div>
+        “Pistachio is the best I’ve had in years. Nutty and creamy!”
+        <div class="mt-2 name">— Neha M.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NEWSLETTER CTA ===== -->
+<div class="container my-5">
+  <div class="newsletter">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-6">
+        <h3 class="mb-1">Join the Scoop Club 🍧</h3>
+        <p class="mb-0">Get exclusive flavors, sweet deals, and birthday treats.</p>
+      </div>
+      <div class="col-lg-6">
+        <form class="d-flex gap-2">
+          <input type="email" class="form-control" placeholder="Enter your email" required>
+          <button class="btn btn-shop" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="mb-2">🍦 Rishav Ice Creams</h5>
+        <p class="mb-2">Small-batch ice creams crafted with love in India.</p>
+        <div class="d-flex gap-3 align-items-center social">
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.75-.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H16l.5-3h-3V4.5c0-.87.18-1.5 1.5-1.5H16V0h-2.25C11.35 0 10 1.35 10 3.75V6H8v3h2v9h3V9z"/></svg>
+          </a>
+          <!-- X/Twitter -->
+          <a href="#" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21l-6.5 7.43L22 22h-7.244l-4.7-6.258L4.5 22H2l7.07-8.08L2 2h7.256l4.285 5.804L18.244 2Zm-1.27 18h1.667L7.095 4H5.333L16.974 20Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h6 class="mb-2">Quick Links</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="#flavors">Shop Flavors</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="mb-2">Contact</h6>
+        <ul class="list-unstyled mb-2">
+          <li>Email: support@rishavicecreams.example</li>
+          <li>Phone: +91 9915768996</li>
+          <li>Hours: 10:00–22:00 (All days)</li>
+        </ul>
+        <small class="text-muted">© {{ now|default:"2025" }} Rishav Ice Creams. All rights reserved.</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+  // Back-to-top logic
+  const back = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    back.style.display = window.scrollY > 400 ? 'inline-flex' : 'none';
+  });
+  back.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+
+{% endblock body %}

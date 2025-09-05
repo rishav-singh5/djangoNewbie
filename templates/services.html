@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %} Services {% endblock title %}
+
+{% block body %}
+<style>
+  /* Make all service images the same size */
+  .service-card img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* Equal height cards */
+  .service-card {
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Hover effect */
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+</style>
+
+<div class="container my-5">
+  <h1 class="text-center mb-4">Our Services 🍨</h1>
+  <p class="text-center mb-5">
+    At <b>Rishav Ice Creams</b>, we bring you happiness in every scoop. Explore our wide range of delightful services below.
+  </p>
+
+  <div class="row">
+    <!-- Ice Cream -->
+    <div class="col-md-4">
+      <div class="card shadow-lg rounded-4 border-0 service-card">
+        <img src="static/image/icecream.jpg" class="card-img-top" alt="Ice Cream">
+        <div class="card-body text-center">
+          <h4 class="card-title">Ice Cream</h4>
+          <p class="card-text">Rich and creamy ice creams made from the finest ingredients to satisfy your sweet tooth.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Softy -->
+    <div class="col-md-4">
+      <div class="card shadow-lg rounded-4 border-0 service-card">
+        <img src="static/image/softy.jpg" class="card-img-top" alt="Softy">
+        <div class="card-body text-center">
+          <h4 class="card-title">Softy</h4>
+          <p class="card-text">Smooth and refreshing soft-serve cones to make your day more delightful.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Family Pack -->
+    <div class="col-md-4">
+      <div class="card shadow-lg rounded-4 border-0 service-card">
+        <img src="static/image/family.jpg" class="card-img-top" alt="Family Pack">
+        <div class="card-body text-center">
+          <h4 class="card-title">Family Pack</h4>
+          <p class="card-text">Perfect for sharing with family & friends, our family packs are full of joy and flavor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}

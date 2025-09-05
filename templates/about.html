@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %} About {% endblock title %}
+{% block body %}
+
+<!-- Hero Section -->
+<section class="hero-about">
+  <div class="hero-content">
+    <h1 class="hero-title">Our Story</h1>
+    <p class="hero-sub">A dream of three friends turned into scoops of happiness 🍦</p>
+  </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section container my-5">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <h2>How It All Began</h2>
+      <p>
+        Hi, I'm <b>Rishav Singh</b> 👋. Along with my friends <b>Savi</b> and <b>Virat</b>, 
+        we dreamed of creating something different — an <b>online ice cream ordering site</b>.  
+        Unlike pizzas or groceries, ice cream delivery needs special cold storage and transport 🚚❄️.  
+        That challenge inspired us to build this unique platform.
+      </p>
+      <p>
+        We started small, but our idea grew as more people began enjoying the luxury of 
+        <b>ordering ice cream online anytime</b>. It’s not just about ice cream — it’s about 
+        <b>sharing happiness in scoops</b>.
+      </p>
+    </div>
+    <div class="col-md-6 text-center">
+      <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=80" 
+           alt="Ice Cream Delivery" class="img-fluid rounded shadow">
+    </div>
+  </div>
+</section>
+
+<!-- Mission Section -->
+<section class="mission">
+  <h3>Our Mission 🎯</h3>
+  <p>
+    To make ice cream delivery as simple as ordering coffee ☕.  
+    We want to spread happiness with every scoop, ensuring freshness, speed, and smiles.
+  </p>
+</section>
+
+<!-- Team Section -->
+<section class="team-section container my-5">
+  <h2 class="text-center mb-4">Meet the Team 👨‍👩‍👦</h2>
+  <div class="row text-center">
+    <div class="col-md-4">
+      <img src="static/image/PHOTOGRAPH .jpg" alt="Rishav Singh" class="team-photo">
+      <h4 class="mt-3">Rishav Singh</h4>
+      <p>Founder & Developer</p>
+    </div>
+    <div class="col-md-4">
+      <img src="static/image/savi.jpg" alt="Savi" class="team-photo">
+      <h4 class="mt-3">Savi</h4>
+      <p>Creative Designer</p>
+    </div>
+    <div class="col-md-4">
+      <img src="static/image/virat.jpg" alt="Virat" class="team-photo">
+      <h4 class="mt-3">Virat</h4>
+      <p>Operations & Logistics</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+  <p>&copy; 2025 Ice Cream Dreams | Made with ❤️ by Rishav, Savi & Virat</p>
+</footer>
+
+<style>
+  /* Hero Section */
+  .hero-about {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                      url("https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+  }
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  }
+  .hero-sub {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* Story Section */
+  .story-section img {
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+
+  /* Mission Section */
+  .mission {
+    background: linear-gradient(135deg, #fff, #f0f8ff);
+    padding: 4rem 1rem;
+    text-align: center;
+  }
+  .mission h3 { color: #ff4d88; }
+
+  /* Team */
+  .team-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+  .team-photo:hover { transform: scale(1.05); }
+
+  /* Footer */
+  footer {
+    background: #111;
+    color: #bbb;
+    padding: 2.5rem 1rem;
+  }
+</style>
+
+{% endblock body %}
